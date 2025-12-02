@@ -272,7 +272,7 @@ class NumericalMethodsApp(ctk.CTk):
                 output += f"\nMódulo: {modulo.evalf(30)}"
                 self.overwrite_result(output)
 
-            # --- NEWTON ---
+            # --- NEWTON (MODIFICADO PARA 30 DECIMALES) ---
             elif method == "Newton":
                 func_str = self.entries["func"].get()
                 x0_str = self.entries["x0"].get()
@@ -282,10 +282,19 @@ class NumericalMethodsApp(ctk.CTk):
                     self.last_func_n = func_str
                     self.last_x0_n = x0_str
                     self.overwrite_result(f"--- NEWTON STANDARD ---\nInicio: x0 = {x0_str}")
-                nuevo_valor = self.logic_newton.hacerIteracion(func_str)
-                self.append_result(f"Iteración {self.logic_newton.cantidadIteraciones}: x = {nuevo_valor}")
 
-            # --- NEWTON MODIFICADO ---
+                nuevo_valor = self.logic_newton.hacerIteracion(func_str)
+
+                # Modificación para mostrar 30 decimales usando SymPy
+                val_fmt = ""
+                if hasattr(nuevo_valor, 'evalf'):
+                    val_fmt = f"{nuevo_valor.evalf(40):.30f}"
+                else:
+                    val_fmt = f"{sp.Float(nuevo_valor, 40):.30f}"
+
+                self.append_result(f"Iteración {self.logic_newton.cantidadIteraciones}: x = {val_fmt}")
+
+            # --- NEWTON MODIFICADO (MODIFICADO PARA 30 DECIMALES) ---
             elif method == "Newton Modificado":
                 func_str = self.entries["func"].get()
                 x0_str = self.entries["x0"].get()
@@ -295,8 +304,17 @@ class NumericalMethodsApp(ctk.CTk):
                     self.last_func_nm = func_str
                     self.last_x0_nm = x0_str
                     self.overwrite_result(f"--- NEWTON MODIFICADO ---\nInicio: x0 = {x0_str}")
+
                 nuevo_valor = self.logic_newton_mod.hacerIteracion(func_str)
-                self.append_result(f"Iteración {self.logic_newton_mod.cantidadIteraciones}: x = {nuevo_valor}")
+
+                # Modificación para mostrar 30 decimales usando SymPy
+                val_fmt = ""
+                if hasattr(nuevo_valor, 'evalf'):
+                    val_fmt = f"{nuevo_valor.evalf(40):.30f}"
+                else:
+                    val_fmt = f"{sp.Float(nuevo_valor, 40):.30f}"
+
+                self.append_result(f"Iteración {self.logic_newton_mod.cantidadIteraciones}: x = {val_fmt}")
 
             # --- DESCARTES ---
             elif method == "Descartes (Fórmula General)":
